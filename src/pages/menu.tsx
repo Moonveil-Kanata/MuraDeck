@@ -1,7 +1,8 @@
 import { SidebarNavigation } from "@decky/ui";
-import { FaPollH, FaRocket } from "react-icons/fa";
+import { FaPollH, FaRocket, FaSlidersH } from "react-icons/fa";
 import { StatusTab } from "./status";
 import { InfoTab } from "./init";
+import { AdvancedTab } from "./advanced";
 
 export function Menu() {
   return (
@@ -24,6 +25,12 @@ export function Menu() {
             icon: <FaPollH />,
             route: "/mura-deck/menu/status",
             content: <StatusTab />,
+          },
+          {
+            title: "Advanced",
+            icon: <FaSlidersH />,
+            route: "/mura-deck/menu/advanced",
+            content: <AdvancedTab />,
           },
         ]}
       />

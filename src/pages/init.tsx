@@ -1,7 +1,6 @@
 import {
   ButtonItem,
-  Navigation,
-  SideMenu
+  Navigation
 } from "@decky/ui";
 import { FaExclamationCircle } from "react-icons/fa";
 
@@ -62,7 +61,7 @@ export function InfoTab() {
           }
           layout="inline"
           onClick={() => {
-            Navigation.OpenSideMenu(SideMenu.QuickAccess);
+            Navigation.OpenSideMenu(1); // 1 = QuickAccess Menu
           }}
         >
           •••
@@ -71,7 +70,7 @@ export function InfoTab() {
 
         <ButtonItem layout="below" onClick={() => {
           Navigation.NavigateBack();
-          Navigation.OpenSideMenu(SideMenu.QuickAccess);
+          Navigation.OpenSideMenu(1);
         }}>
           Done
         </ButtonItem>

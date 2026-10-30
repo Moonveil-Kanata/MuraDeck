@@ -1,4 +1,4 @@
-import { Focusable, ConfirmModal, showModal } from "@decky/ui";
+import { Focusable, ConfirmModal, showModal, Navigation } from "@decky/ui";
 import { FaInfoCircle } from "react-icons/fa";
 
 interface PlainButtonProps {
@@ -10,6 +10,29 @@ interface PlainButtonProps {
   modalDesc?: string;
 
   onClick?: () => void;
+}
+
+function renderWithClickableLinks(text: string) {
+  const urlRegex = /(https?:\/\/[^\s]+)/g;
+  const parts = text.split(urlRegex);
+
+  return parts.map((part, index) => {
+    if (urlRegex.test(part)) {
+      return (
+        <a
+          key={index}
+          style={{ color: "#1a9fff", textDecoration: "underline", cursor: "pointer" }}
+          onClick={(e) => {
+            e.stopPropagation();
+            Navigation.NavigateToExternalWeb(part);
+          }}
+        >
+          {part}
+        </a>
+      );
+    }
+    return part;
+  });
 }
 
 export function PlainButton({
@@ -30,7 +53,7 @@ export function PlainButton({
               <span>{modalTitle}</span>
             </div>
           }
-          strDescription={modalDesc ?? ""}
+          strDescription={modalDesc ? renderWithClickableLinks(modalDesc) : ""}
           strOKButtonText="Close"
           onOK={() => {}}
           bAlertDialog={true}

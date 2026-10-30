@@ -11,7 +11,7 @@ export function registerGameStateListener() {
   if (listenerRegistered) return;
   listenerRegistered = true;
 
-  SteamClient?.GameSessions?.RegisterForAppLifetimeNotifications(
+  window.SteamClient?.GameSessions?.RegisterForAppLifetimeNotifications(
     (update: GameStateUpdate) => {
       console.log("[MuraDeck] GameStateUpdate", update);
       if (!update?.unAppID) return;

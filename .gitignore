@@ -20,7 +20,7 @@ coverage
 .env
 
 # Dependency directory
-py_modules
+# py_modules
 node_modules
 bower_components
 .pnpm-store

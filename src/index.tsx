@@ -13,9 +13,10 @@ import { isNewUser } from "./hooks/newUser";
 import { registerResumeListener } from "./hooks/resumeListener";
 import { registerBrightnessListener } from "./hooks/brightnessListener";
 import { registerGameStateListener } from "./hooks/gameListener";
+import { registerFocusChangeListener } from "./hooks/focusListener";
 
 const getPluginEnabled = callable<[], boolean>("get_enabled");
-const directEffect = callable<[], void>("direct_effect");
+const directReshade = callable<[], void>("direct_reshade");
 
 export default definePlugin(() => {
   console.log("[MuraDeck] Plugin initializing...");
@@ -30,12 +31,13 @@ export default definePlugin(() => {
     const enabled = await getPluginEnabled();
     if (enabled) {
       console.log("[MuraDeck] Plugin is enabled on startup, applying effect instantly.");
-      await directEffect();
+      await directReshade();
     }
   })();
 
   const unregisterResume = registerResumeListener();
   const unregisterBrightness = registerBrightnessListener();
+  const unregisterFocus = registerFocusChangeListener();
 
   return {
     name: "Mura Deck",
@@ -47,6 +49,7 @@ export default definePlugin(() => {
       routerHook.removeRoute(MENU_ROUTE);
       unregisterBrightness?.();
       unregisterResume?.();
+      unregisterFocus?.();
     },
   };
 });
