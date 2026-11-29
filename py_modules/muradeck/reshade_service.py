@@ -120,6 +120,8 @@ class ReshadeService:
         code, out, err = await run_shell_cmd(cmd)
         if code != 0:
             self.log(f"[MuraDeck] Set effect failed: {err}", level="error")
+        else:
+            self.log(f"[MuraDeck] Set effect OK → {effect_name} (temp={temp})", level="debug")
 
     async def _apply_static(self):
         if self.profile == "HDR10PQ":

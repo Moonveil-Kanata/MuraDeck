@@ -23,7 +23,7 @@ class Plugin(ReshadeService, Watchers, Configuration, BrightnessState):
         self.current_brightness: int | None = None
 
         self._enabled = settings.getSetting("enabled", False)
-        self._logging_enabled = settings.getSetting("logging_enabled", True)
+        self._debug_level: int = settings.getSetting("debug_level", 0)
         
         self._watch_task = None
         self._monitor_watch_enabled = settings.getSetting("watch_external_monitor", True)
@@ -52,14 +52,18 @@ class Plugin(ReshadeService, Watchers, Configuration, BrightnessState):
 
         self._brightness_enabled = settings.getSetting("brightness_enabled", True)
 
-        self._logging_enabled = settings.getSetting("logging_enabled", False)
-
     def log(self, message: str, level: str = "info"):
         if level == "error":
             decky.logger.error(message)
             return
 
-        if not getattr(self, "_logging_enabled", True):
+        debug_level = getattr(self, "_debug_level", 0)
+        if debug_level <= 0:
+            return
+
+        if level == "debug":
+            if debug_level >= 2:
+                decky.logger.info(f"[DEBUG] {message}")
             return
 
         if level == "warning":

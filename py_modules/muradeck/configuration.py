@@ -3,6 +3,13 @@ import base64
 import asyncio
 from .constants import *
 from .state import settings
+from .utils import dump_journalctl_txt
+
+DEBUG_LINE_MAP = {
+    2: 200,
+    3: 1000,
+    4: 5000,
+}
 
 class Configuration:
     async def toggle_logging(self, enable: bool):
@@ -13,6 +20,29 @@ class Configuration:
 
     async def get_logging_enabled(self) -> bool:
         return settings.getSetting("logging_enabled", False)
+
+    async def set_debug_level(self, level: int):
+        level = max(0, min(4, int(level)))
+        settings.setSetting("debug_level", level)
+        settings.commit()
+        self._debug_level = level
+
+        if level > 0:
+            self.log(f"[MuraDeck] Debug level set to {level}")
+
+    async def get_debug_level(self) -> int:
+        return settings.getSetting("debug_level", 0)
+
+    async def export_debug_log(self) -> str:
+        level = getattr(self, "_debug_level", 2)
+        lines = DEBUG_LINE_MAP.get(level, 200)
+        try:
+            saved_path = await dump_journalctl_txt(lines=lines, debug_level=level)
+            self.log(f"[MuraDeck] Exported {lines} journalctl lines to {saved_path}")
+            return saved_path
+        except Exception as e:
+            self.log(f"[MuraDeck] Failed to export debug log: {e}", level="error")
+            raise
 
     async def toggle_enabled(self, enable: bool):
         self.log(f"[MuraDeck] Toggling plugin to {'enabled' if enable else 'disabled'}")

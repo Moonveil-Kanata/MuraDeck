@@ -1,6 +1,6 @@
 {
   "name": "MuraDeck",
-  "version": "2.1.6",
+  "version": "2.1.7",
   "description": "Adaptive mura correction, gamma correction, and dithering to fix mura effect ONLY FOR defective Samsung Panel for Steam Deck OLED.",
   "type": "module",
   "scripts": {
@@ -33,7 +33,7 @@
   "homepage": "https://github.com/Moonveil-Kanata/MuraDeck#readme",
   "devDependencies": {
     "@decky/rollup": "^1.0.2",
-    "@decky/ui": "^4.16.4",
+    "@decky/ui": "^5.0.2",
     "@rollup/plugin-replace": "^6.0.3",
     "@types/react": "18.3.3",
     "@types/react-dom": "18.3.0",
