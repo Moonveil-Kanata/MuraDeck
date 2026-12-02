@@ -221,7 +221,7 @@ class Watchers:
     async def _profile_watcher(self):
         self.log("[MuraDeck] Starting journal watcher...")
         re_hdr10 = re.compile(r"VK_COLOR_SPACE_HDR10_ST2084_EXT|hdr10-pq", re.IGNORECASE)
-        re_scrgb = re.compile(r"VK_COLOR_SPACE_EXTENDED_SRGB_LINEAR_EXT|linear-scrgb", re.IGNORECASE)
+        re_scrgb = re.compile(r"VK_COLOR_SPACE_EXTENDED_SRGB_LINEAR_EXT|linear-scrgb|scrgb-linear", re.IGNORECASE)
         re_sdr = re.compile(r"VK_COLOR_SPACE_SRGB_NONLINEAR_KHR|sdr-8-bit", re.IGNORECASE)
         profile_lock = asyncio.Lock()
 
